@@ -1,0 +1,49 @@
+/*
+ * HIMAYA design tokens, "A2 · Habi with navy".
+ * The only place colours are defined. Add a colour here only with a reason.
+ */
+@theme {
+  /* Rattan grounds */
+  --color-rattan: #f1e6d2;
+  --color-rattan-deep: #e7d7bb;
+  --color-rattan-deeper: #e2cfac;
+
+  /* Weave */
+  --color-weave-line: #a9854f;
+  --color-weave-band: #d6bb8a;
+  --color-hairline: #cdb58c;
+
+  /* Hardwood ink */
+  --color-ink: #2b1d14;
+  --color-ink-soft: #4a3324;
+  --color-accent-brown: #6b4226;
+
+  /* Action and accents */
+  --color-terracotta: #a8452a;
+  --color-terracotta-deep: #8a3620; /* hover/pressed state of the Book button */
+  --color-cream-on-terracotta: #fff8ee;
+
+  /* Navy */
+  --color-navy: #141b3d;
+  --color-navy-deep: #0e1433; /* logo plate, matches the logo artwork */
+  --color-gold: #e9c77b; /* accents on navy only */
+  --color-gold-edge: #c9a25a; /* pendant edge and nav underline, from the approved comp */
+  --color-on-navy: #f1e6d2;
+  --color-on-navy-soft: #d3d7e8;
+
+  /* Type */
+  --font-serif: "HIMAYA Peso", var(--font-young-serif), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-work-sans), "Segoe UI", system-ui, sans-serif;
+
+  /* Motion */
+  --ease-woven: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --duration-hover: 200ms;
+  --duration-reveal: 500ms;
+  --duration-page: 250ms;
+
+  /* Layout: the split desktop nav from 1200px (laptops at 150% scaling are ~1265px wide);
+     below it the slim menu bar takes over, including iPads held sideways (1180-1194px). */
+  --breakpoint-nav: 75rem;
+  --container-page: 1440px;
+  --spacing-gutter: clamp(16px, 5.5vw, 80px);
+}

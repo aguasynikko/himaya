@@ -1,26 +1,476 @@
 @import "tailwindcss";
+@import "../styles/tokens.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Young Serif has no peso sign (U+20B1). This one-glyph subset of Work Sans
+   sits first in the serif stack and only ever draws "₱". */
+@font-face {
+  font-family: "HIMAYA Peso";
+  src: url("/fonts/himaya-peso.woff") format("woff");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+20B1;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+/* ---------- Base ---------- */
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@layer base {
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 24px;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  overflow-x: clip;
+  background-color: var(--color-rattan-deep);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  text-wrap: balance;
+  margin: 0;
+}
+
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+
+::selection {
+  background: var(--color-weave-band);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-terracotta);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.on-navy :focus-visible {
+  outline-color: var(--color-gold);
+}
+}
+
+@layer components {
+
+.tabular {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -100px;
+  z-index: 100;
+  background: var(--color-navy);
+  color: var(--color-on-navy);
+  padding: 12px 18px;
+  border-radius: 999px;
+}
+.skip-link:focus {
+  top: 12px;
+}
+
+/* ---------- Woven patterns (CSS only) ---------- */
+
+/* Soft cross-weave over the whole page ground. */
+.weave-soft {
+  background-color: var(--color-rattan);
+  background-image:
+    repeating-linear-gradient(45deg, rgb(169 133 79 / 0.055) 0 1.5px, transparent 1.5px 14px),
+    repeating-linear-gradient(-45deg, rgb(169 133 79 / 0.055) 0 1.5px, transparent 1.5px 14px);
+}
+
+/* Bold solihiya band: thresholds under the hero and above the footer. */
+.weave-band {
+  height: 36px;
+  background-color: var(--color-weave-band);
+  background-image:
+    radial-gradient(circle, var(--color-rattan) 0 5px, transparent 6px),
+    repeating-linear-gradient(45deg, var(--color-weave-line) 0 2px, transparent 2px 12px),
+    repeating-linear-gradient(-45deg, var(--color-weave-line) 0 2px, transparent 2px 12px);
+  background-size: 24px 24px, auto, auto;
+  background-position: 0 6px, 0 0, 0 0;
+}
+
+/* Woven frame material (arch borders). */
+.weave-frame {
+  background-color: var(--color-rattan-deep);
+  box-shadow:
+    inset 0 0 0 1.5px var(--color-gold-edge),
+    0 18px 40px -28px rgb(43 29 20 / 0.45);
+}
+
+/* Woven cane: photo placeholders. */
+.weave-cane {
+  background-color: var(--color-rattan-deeper);
+  background-image:
+    radial-gradient(circle, rgb(241 230 210 / 0.55) 0 3px, transparent 4px),
+    repeating-linear-gradient(45deg, rgb(150 115 65 / 0.14) 0 1.5px, transparent 1.5px 10px),
+    repeating-linear-gradient(-45deg, rgb(150 115 65 / 0.14) 0 1.5px, transparent 1.5px 10px);
+  background-size: 20px 20px, auto, auto;
+}
+
+/* Hero: rattan gradient, golden glow behind the photo, faint weave. */
+.hero-ground {
+  background-image:
+    radial-gradient(ellipse 55% 75% at 78% 45%, rgb(233 199 123 / 0.45), transparent 70%),
+    repeating-linear-gradient(45deg, rgb(169 133 79 / 0.06) 0 1.5px, transparent 1.5px 14px),
+    repeating-linear-gradient(-45deg, rgb(169 133 79 / 0.06) 0 1.5px, transparent 1.5px 14px),
+    linear-gradient(180deg, #f3eada 0%, var(--color-rattan-deeper) 100%);
+}
+@media (max-width: 1023px) {
+  .hero-ground {
+    background-image:
+      radial-gradient(ellipse 90% 45% at 50% 22%, rgb(233 199 123 / 0.45), transparent 70%),
+      repeating-linear-gradient(45deg, rgb(169 133 79 / 0.06) 0 1.5px, transparent 1.5px 14px),
+      repeating-linear-gradient(-45deg, rgb(169 133 79 / 0.06) 0 1.5px, transparent 1.5px 14px),
+      linear-gradient(180deg, #f3eada 0%, var(--color-rattan-deeper) 100%);
+  }
+}
+
+/* Navy sections: faint gold cross-weave and a soft glow. */
+.weave-navy {
+  background-color: var(--color-navy);
+  background-image:
+    radial-gradient(ellipse 60% 90% at 15% 30%, rgb(233 199 123 / 0.14), transparent 70%),
+    repeating-linear-gradient(45deg, rgb(233 199 123 / 0.045) 0 1.5px, transparent 1.5px 16px),
+    repeating-linear-gradient(-45deg, rgb(233 199 123 / 0.045) 0 1.5px, transparent 1.5px 16px);
+  color: var(--color-on-navy);
+}
+
+/* Hero feature (arch photo, map): sized by the screen height so the whole
+   first section, buttons included, fits the first screen.
+   --ratio-sm / --ratio-lg are the feature's width / height. */
+.hero-fit {
+  width: min(100%, 460px, calc(max(210px, 26svh) * var(--ratio-sm, 1.25)));
+  margin-inline: auto;
+}
+@media (min-width: 1024px) {
+  .hero-fit {
+    width: min(100%, calc((clamp(260px, 100svh - 300px, 492px) - var(--aside-below, 0px)) * var(--ratio-lg, 0.8)));
+    margin-inline: auto 0;
+  }
+}
+
+/* Every page's first section is the same height on wide screens, so the
+   woven band sits at the same place on each page. 83px = top strip + band peek;
+   720px caps it on tall screens so short pages do not leave a big gap
+   above the band; the arches stop growing at 492px so they fit inside it. */
+@media (min-width: 1024px) {
+  .hero-screen {
+    display: flex;
+    flex-direction: column;
+    min-height: min(calc(100svh - 83px), 720px);
+  }
+  /* Content starts at the same place on every page, so every title lines up. */
+  .hero-screen > * {
+    flex: 1;
+    align-content: start;
+  }
+}
+/* Very short wide screens: tighten the hero's vertical gaps so every page still fits. */
+@media (min-width: 1024px) and (max-height: 660px) {
+  .hero-screen .gap-6 { gap: 0.875rem !important; }
+  .hero-screen .weave-navy { padding-top: 1.75rem !important; }
+  .hero-screen .weave-navy li a { padding-block: 0.25rem !important; }
+}
+/* Between 1024px and the nav breakpoint the slim menu bar sits above the hero. */
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .hero-screen {
+    min-height: min(calc(100svh - 143px), 560px);
+  }
+  .hero-fit {
+    width: min(100%, calc((clamp(240px, 100svh - 330px, 444px) - var(--aside-below, 0px)) * var(--ratio-lg, 0.8)));
+  }
+}
+
+/* ---------- Header pendant ---------- */
+
+.pendant {
+  background: var(--color-navy);
+  border-bottom: 3px solid var(--color-gold-edge);
+  border-radius: 0 0 140px 140px;
+  box-shadow: 0 10px 24px -14px rgb(20 27 61 / 0.6);
+}
+
+/* ---------- Nav links ---------- */
+
+.nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  min-height: 44px;
+  align-items: center;
+  white-space: nowrap;
+  text-decoration: none;
+  color: var(--color-ink);
+}
+.nav-link .nav-num {
+  color: var(--color-accent-brown);
+  font-size: 12px;
+  transition: color var(--duration-hover) var(--ease-woven);
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 8px;
+  height: 1.5px;
+  background: var(--color-gold-edge);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--duration-hover) var(--ease-woven);
+}
+.nav-link:hover .nav-num,
+.nav-link[aria-current="page"] .nav-num {
+  color: var(--color-terracotta);
+}
+.nav-link:hover::after,
+.nav-link[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 26px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 15px;
+  white-space: nowrap;
+  text-decoration: none;
+  transition:
+    background-color var(--duration-hover) var(--ease-woven),
+    color var(--duration-hover) var(--ease-woven);
+}
+.btn .btn-arrow {
+  transition: transform var(--duration-hover) var(--ease-woven);
+}
+.btn:hover .btn-arrow {
+  transform: translateX(3px);
+}
+.btn-book {
+  background: var(--color-terracotta);
+  color: var(--color-cream-on-terracotta);
+}
+.btn-book:hover {
+  background: var(--color-terracotta-deep);
+}
+.btn-navy {
+  background: var(--color-navy);
+  color: var(--color-on-navy);
+}
+.btn-navy:hover {
+  background: var(--color-navy-deep);
+}
+.btn-text {
+  padding: 0 8px;
+  color: var(--color-ink);
+}
+.btn-text:hover {
+  color: var(--color-terracotta);
+}
+.on-navy .btn-text {
+  color: var(--color-on-navy);
+}
+.on-navy .btn-text:hover {
+  color: var(--color-gold);
+}
+
+/* ---------- Photos ---------- */
+
+.photo-frame {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.photo-frame img {
+  transition: transform 600ms var(--ease-woven);
+}
+/* Capiz sheen: a soft translucent sweep on hover. */
+.photo-frame.zoomable::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 30%,
+    rgb(255 248 238 / 0.22) 45%,
+    rgb(255 248 238 / 0.08) 55%,
+    transparent 70%
+  );
+  transform: translateX(-60%);
+  opacity: 0;
+  transition:
+    transform 700ms var(--ease-woven),
+    opacity var(--duration-hover) var(--ease-woven);
+}
+.zoom-parent:hover .photo-frame.zoomable img,
+.zoom-parent:focus-within .photo-frame.zoomable img,
+.zoom-parent:hover .photo-frame.zoomable .weave-cane,
+.zoom-parent:focus-within .photo-frame.zoomable .weave-cane,
+.photo-frame.zoomable:hover img,
+.photo-frame.zoomable:hover .weave-cane {
+  transform: scale(1.03);
+}
+.photo-frame .weave-cane {
+  transition: transform 600ms var(--ease-woven);
+}
+.zoom-parent:hover .photo-frame.zoomable::after,
+.zoom-parent:focus-within .photo-frame.zoomable::after,
+.photo-frame.zoomable:hover::after {
+  opacity: 1;
+  transform: translateX(40%);
+}
+
+/* Arch frame: woven border around an arch-topped photo. */
+.arch {
+  border-radius: 999px 999px 12px 12px;
+  padding: 12px;
+}
+.arch > .photo-frame {
+  border-radius: 999px 999px 6px 6px;
+}
+
+}
+
+/* ---------- Motion ---------- */
+
+/* Hero entrance, once on load. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes arch-weave-in {
+  from {
+    clip-path: inset(100% 0 0 0 round 999px 999px 12px 12px);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 999px 999px 12px 12px);
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.hero-rise {
+  animation: rise var(--duration-reveal) var(--ease-woven) both;
+  animation-delay: calc(var(--i, 0) * 80ms + 120ms);
+}
+.hero-arch {
+  animation: arch-weave-in 900ms var(--ease-woven) both 80ms;
+}
+.hero-arch .photo-frame {
+  animation: fade-in 500ms var(--ease-woven) both 820ms;
+}
+
+/* Scroll reveals, first time only. Content is visible unless JS is running. */
+.js-motion [data-reveal]:not([data-shown]) {
+  opacity: 0;
+  transform: translateY(16px);
+}
+.js-motion [data-reveal="band"]:not([data-shown]) {
+  opacity: 1;
+  transform: none;
+  background-position: -14px 6px, -14px 0, -14px 0;
+}
+[data-reveal] {
+  transition:
+    opacity var(--duration-reveal) var(--ease-woven),
+    transform var(--duration-reveal) var(--ease-woven),
+    background-position 900ms var(--ease-woven);
+  transition-delay: calc(var(--i, 0) * 80ms);
+}
+
+/* Booking form success: a small checkmark draws in. */
+.check-draw .check-ring {
+  stroke-dasharray: 126;
+  stroke-dashoffset: 126;
+  animation: draw 600ms var(--ease-woven) forwards;
+}
+.check-draw .check-tick {
+  stroke-dasharray: 30;
+  stroke-dashoffset: 30;
+  animation: draw 360ms var(--ease-woven) forwards 420ms;
+}
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Page crossfade; the header stays in place. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: var(--duration-page);
+  animation-timing-function: var(--ease-woven);
+}
+.site-header {
+  view-transition-name: site-header;
+}
+.mobile-bar {
+  view-transition-name: mobile-bar;
+}
+::view-transition-group(site-header),
+::view-transition-group(mobile-bar) {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .js-motion [data-reveal]:not([data-shown]) {
+    opacity: 1;
+    transform: none;
+  }
+  .check-draw .check-ring,
+  .check-draw .check-tick {
+    stroke-dashoffset: 0;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
+  }
 }
