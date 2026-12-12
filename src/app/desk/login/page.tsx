@@ -22,7 +22,7 @@ export default function DeskLoginPage() {
         <AlreadySignedIn />
       </Suspense>
       <h1 className="text-[36px] leading-tight">Sign in</h1>
-      <p className="text-[15px] leading-relaxed text-ink-soft">For the HIMAYA student team only.</p>
+      <p className="text-[15px] leading-relaxed text-ink-soft">For HIMAYA staff only.</p>
       <SignInForm />
     </div>
   );

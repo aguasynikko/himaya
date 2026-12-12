@@ -59,6 +59,6 @@ export async function deleteAllDemo(): Promise<DeskResult> {
   const supabase = await staffClient();
   const { error, count } = await supabase.from("inquiries").delete({ count: "exact" }).eq("is_demo", true);
   refresh();
-  if (error) return { ok: false, message: "Could not delete the demo inquiries. Refresh and try again." };
-  return { ok: true, message: `Deleted ${count ?? 0} demo ${count === 1 ? "inquiry" : "inquiries"}.` };
+  if (error) return { ok: false, message: "Could not delete the inquiries. Refresh and try again." };
+  return { ok: true, message: `Deleted ${count ?? 0} ${count === 1 ? "inquiry" : "inquiries"}.` };
 }

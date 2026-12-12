@@ -95,7 +95,7 @@ export function DeskTable({ rows }: { rows: DeskRow[] }) {
           confirming === "all" ? (
             <div role="group" aria-label="Confirm delete all" className="flex flex-wrap items-center gap-3 rounded-[10px] border border-terracotta/50 bg-[#f7e9de] px-4 py-2.5">
               <span className="text-[15px]">
-                Delete all {rows.length} demo {rows.length === 1 ? "inquiry" : "inquiries"}? This cannot be undone.
+                Delete all {rows.length} {rows.length === 1 ? "inquiry" : "inquiries"}? This cannot be undone.
               </span>
               <button type="button" disabled={pending} onClick={() => run(deleteAllDemo)} className="btn btn-book min-h-[40px] px-4 py-2 text-[14px]">
                 Delete all
@@ -106,7 +106,7 @@ export function DeskTable({ rows }: { rows: DeskRow[] }) {
             </div>
           ) : (
             <button type="button" onClick={() => setConfirming("all")} className="btn btn-text min-h-[44px] text-terracotta">
-              Delete all demo inquiries
+              Delete all inquiries
             </button>
           )
         ) : null}
@@ -131,7 +131,7 @@ export function DeskTable({ rows }: { rows: DeskRow[] }) {
       ) : (
         <div className="overflow-x-auto rounded-[10px] border border-hairline bg-[#fbf6ec]">
           <table className="w-full min-w-[880px] border-collapse text-left text-[15px]">
-            <caption className="sr-only">Demo inquiries, newest first. Times are Philippine time.</caption>
+            <caption className="sr-only">Inquiries, newest first. Times are Philippine time.</caption>
             <thead className="bg-rattan-deep text-[13px] uppercase tracking-[0.06em] text-ink-soft">
               <tr>
                 <th scope="col" className="px-4 py-3 font-medium">Received (PHT)</th>

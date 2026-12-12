@@ -16,7 +16,7 @@ export default function DeskLayout({ children }: LayoutProps<"/desk">) {
           <Image src="/brand/emblem-only.png" alt="" width={720} height={347} className="h-auto w-[44px]" />
           <span className="whitespace-nowrap font-serif text-[20px] leading-none">Reservations desk</span>
         </div>
-        <span className="basis-full text-[12px] uppercase tracking-[0.08em] text-on-navy-soft sm:basis-auto">Student demo · not real bookings</span>
+        <span className="basis-full text-[12px] uppercase tracking-[0.08em] text-on-navy-soft sm:basis-auto">Staff only</span>
       </header>
       <main id="main" className="mx-auto max-w-[1200px] px-4 py-8 sm:px-8">
         {children}
