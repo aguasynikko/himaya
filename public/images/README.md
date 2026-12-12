@@ -13,7 +13,7 @@ so the layout does not move.
 
 | File | Aspect | Page | Slot | AI concept visual |
 |---|---|---|---|---|
-| `home/hero.jpg` | 16:9 | Home | Entrance lobby | Yes (shows a "Concept visual" label) |
+| `home/hero.jpg` | 16:9 | Home | Resort grounds | Yes (shows a "Concept visual" label) |
 | `stay/heritage-deluxe.jpg` | 4:3 | Stay | Heritage Deluxe Room | Yes (shows a "Concept visual" label) |
 | `stay/family-suite.jpg` | 4:3 | Stay | Family Suite | Yes (shows a "Concept visual" label) |
 | `stay/vip-villa.jpg` | 4:3 | Stay | Executive VIP Villa | Yes (shows a "Concept visual" label) |
@@ -21,14 +21,14 @@ so the layout does not move.
 | `stay/gym.jpg` | 4:3 | Stay | Fitness gym | Yes (shows a "Concept visual" label) |
 | `stay/playground.jpg` | 4:3 | Stay | Kids' playground | Yes (shows a "Concept visual" label) |
 | `stay/spa.jpg` | 4:3 | Stay | Spa | Yes (shows a "Concept visual" label) |
-| `dine/dining-hall.jpg` | 16:9 | Dine and Shop | Dining hall | No |
-| `dine/fine-dining.jpg` | 4:3 | Dine and Shop | Fine-dining degustation | No |
-| `dine/poolside-bar.jpg` | 4:3 | Dine and Shop | Poolside bar | No |
-| `shop/heritage-mall.jpg` | 16:9 | Dine and Shop | Heritage Shopping Mall | No |
-| `culture/grand-theater.jpg` | 4:3 | Culture and Casino | HIMAYA Grand Theater | No |
-| `culture/art-gallery.jpg` | 4:3 | Culture and Casino | Filipino Art Gallery | No |
-| `culture/workshop.jpg` | 4:3 | Culture and Casino | Cultural workshop | No |
-| `culture/casino-floor.jpg` | 4:3 | Culture and Casino | Casino floor | No |
+| `dine/dining-hall.jpg` | 16:9 | Dine and Shop | Dining hall | Yes (shows a "Concept visual" label) |
+| `dine/fine-dining.jpg` | 4:3 | Dine and Shop | Fine-dining degustation | Yes (shows a "Concept visual" label) |
+| `dine/poolside-bar.jpg` | 4:3 | Dine and Shop | Poolside bar | Yes (shows a "Concept visual" label) |
+| `shop/heritage-mall.jpg` | 4:3 | Dine and Shop | Heritage Shopping Mall | Yes (shows a "Concept visual" label) |
+| `culture/grand-theater.jpg` | 4:3 | Culture and Casino | HIMAYA Grand Theater | Yes (shows a "Concept visual" label) |
+| `culture/art-gallery.jpg` | 4:3 | Culture and Casino | Filipino Art Gallery | Yes (shows a "Concept visual" label) |
+| `culture/workshop.jpg` | 4:3 | Culture and Casino | Cultural workshop | Yes (shows a "Concept visual" label) |
+| `culture/casino-floor.jpg` | 4:3 | Culture and Casino | Casino floor | Yes (shows a "Concept visual" label) |
 | `chapel/chapel.jpg` | 3:4 | Chapel and Events | HIMAYA Chapel | Yes (shows a "Concept visual" label) |
 | `events/grand-ballroom.jpg` | 16:9 | Chapel and Events | Grand Ballroom | Yes (shows a "Concept visual" label) |
 

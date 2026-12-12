@@ -99,8 +99,8 @@ export default function DineAndShopPage() {
             {mall.description} {mall.access}.
           </p>
         </SectionHead>
-        <div data-reveal>
-          <SitePhoto id="shop-heritage-mall" frameClassName="aspect-[16/9] rounded-[10px]" sizes="100vw" />
+        <div data-reveal className="md:max-w-[720px]">
+          <SitePhoto id="shop-heritage-mall" frameClassName="aspect-[4/3] rounded-[10px]" sizes="(min-width: 768px) 720px, 100vw" />
         </div>
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 md:gap-x-10">
           {mall.groups.map((group, gi) => (

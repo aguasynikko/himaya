@@ -1,1 +1,16 @@
-{}
+{
+  "chapel/chapel": "/images/chapel/chapel.webp",
+  "culture/art-gallery": "/images/culture/art-gallery.webp",
+  "culture/casino-floor": "/images/culture/casino-floor.webp",
+  "culture/grand-theater": "/images/culture/grand-theater.webp",
+  "culture/workshop": "/images/culture/workshop.webp",
+  "dine/dining-hall": "/images/dine/dining-hall.webp",
+  "dine/fine-dining": "/images/dine/fine-dining.webp",
+  "dine/poolside-bar": "/images/dine/poolside-bar.webp",
+  "events/grand-ballroom": "/images/events/grand-ballroom.webp",
+  "home/hero": "/images/home/hero.webp",
+  "shop/heritage-mall": "/images/shop/heritage-mall.webp",
+  "stay/family-suite": "/images/stay/family-suite.webp",
+  "stay/heritage-deluxe": "/images/stay/heritage-deluxe.webp",
+  "stay/vip-villa": "/images/stay/vip-villa.webp"
+}

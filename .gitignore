@@ -47,3 +47,6 @@ next-env.d.ts
 
 # Impeccable working captures
 .impeccable/review/
+
+# Team photo source folder (the site uses the copies in public/images/)
+[[]IRMO[]] HIMAYA Resort Details/
