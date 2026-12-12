@@ -38,8 +38,8 @@ export default function StayPage() {
 
           {/* Rate card: a navy capiz-window plate in a woven frame */}
           <div className="lg:col-span-5 lg:col-start-8">
-            <div className="weave-frame hero-arch arch mx-auto max-w-[520px]">
-              <div className="weave-navy on-navy flex flex-col px-6 pb-6 pt-14 [border-radius:999px_999px_6px_6px] sm:px-9 sm:pt-16 lg:pt-14 [@media(min-width:1024px)_and_(max-height:760px)]:pb-4 [@media(min-width:1024px)_and_(max-height:760px)]:pt-10">
+            <div className="weave-frame hero-arch arch rate-arch mx-auto max-w-[520px]">
+              <div className="weave-navy on-navy flex flex-col px-6 pb-6 pt-[max(56px,20%)] sm:px-9 sm:pt-[max(64px,20%)] lg:pt-14 [@media(min-width:1024px)_and_(max-height:760px)]:pb-4 [@media(min-width:1024px)_and_(max-height:760px)]:pt-10">
                 <p className="text-center font-serif text-[24px] leading-tight text-gold sm:text-[28px] [@media(min-width:1024px)_and_(max-height:760px)]:text-[24px]">Nightly rates</p>
                 <p className="mb-5 mt-1 text-center text-[13px] text-on-navy-soft [@media(min-width:1024px)_and_(max-height:760px)]:mb-2">Proposed, per night</p>
                 <ul className="m-0 flex list-none flex-col p-0">
@@ -49,7 +49,7 @@ export default function StayPage() {
                         href={`#${room.id}`}
                         className="flex min-h-[52px] flex-col items-start gap-1 py-2.5 [@media(min-width:1024px)_and_(max-height:760px)]:min-h-0 [@media(min-width:1024px)_and_(max-height:760px)]:py-1.5 text-on-navy no-underline hover:text-gold sm:flex-row sm:items-center sm:justify-between sm:gap-4"
                       >
-                        <span className="flex items-center gap-2.5 font-serif text-[18px] leading-snug sm:whitespace-nowrap sm:text-[19px]">
+                        <span className="flex items-center gap-2.5 font-serif text-[18px] leading-snug sm:whitespace-nowrap sm:text-[19px] lg:whitespace-normal">
                           <ParolMark className="shrink-0 text-gold" />
                           {room.name}
                         </span>

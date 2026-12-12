@@ -214,7 +214,7 @@ Depth is tonal and material, not shadowed. Navy plates sit on rattan; woven bord
 ## Shapes
 
 - **Pills** (999px): all buttons, the skip link, the "Concept visual" and "Photo to come" pills.
-- **Arches:** the signature form. Outer woven frame `999px 999px 12px 12px` with 12px padding; inner photo `999px 999px 6px 6px`. Used for the Home hero, inner-page hero asides and the chapel teaser.
+- **Arches:** the signature form. Outer woven frame `999px 999px 12px 12px` with 12px padding; inner photo `999px 999px 6px 6px`. Used for the Home hero, inner-page hero asides and the chapel teaser. The Stay rate card uses the same arch; its top padding grows with the card's width so the curve never reaches the price rows, and on short wide screens (at least 1024px wide, at most 760px tall) its top flattens (inner vertical radius 94px) instead of the card getting taller. Text inside any arch keeps at least 10px from the curve.
 - **Pendant:** navy plate with a fully rounded bottom (`0 0 140px 140px`; 80px below the nav breakpoint) and a 3px Gold Edge bottom border.
 - **Soft rectangles** (10px): photos in grids, inputs, notice boxes, desk table shells. Woven map/photo frames on Visit use 14–16px outer with 8px inner.
 - **Rules:** 1px Hairline (rattan) or Gold at 45% (navy) above every name-and-price row; a 1px Hairline top border separates tinted bands.
