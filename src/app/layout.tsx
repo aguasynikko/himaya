@@ -15,20 +15,20 @@ const workSans = Work_Sans({
   subsets: ["latin", "latin-ext"],
 });
 
-const conceptTitle = `${site.name}, Proposed Concept`;
+const siteTitle = site.name;
 
 export const metadata: Metadata = {
   title: {
-    default: conceptTitle,
-    template: `%s · ${conceptTitle}`,
+    default: siteTitle,
+    template: `%s · ${siteTitle}`,
   },
   description:
-    "A proposed Filipino heritage-inspired integrated resort at Subic Bay Freeport Zone. Concept website for an academic project; all rates are proposed.",
+    "A Filipino heritage-inspired integrated resort at Subic Bay Freeport Zone.",
   robots: { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false } },
   openGraph: {
-    title: conceptTitle,
-    description: "Concept website for a proposed resort at Subic Bay Freeport Zone. Academic project; all rates are proposed.",
-    siteName: conceptTitle,
+    title: siteTitle,
+    description: "A Filipino heritage-inspired integrated resort at Subic Bay Freeport Zone.",
+    siteName: siteTitle,
     type: "website",
     locale: "en_PH",
   },

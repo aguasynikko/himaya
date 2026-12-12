@@ -132,7 +132,7 @@ components:
 
 HIMAYA is drawn as a Filipino house made of woven material: rattan grounds under a faint cross-weave, a bold solihiya band at every threshold, and navy plates that read like capiz windows at night, threaded with gold hairlines. The site leads with rooms, food and faith. It deliberately refuses the integrated-resort default of black-and-gold casino glamour; the casino is a quiet line at the end of its section, never a hero, a call to action or an image of winnings.
 
-Every surface is a proposal. A navy top strip says so on every page, every rate carries the word "proposed", and the footer closes every page with "Concept website for academic purposes." The design system enforces honesty structurally: prices exist only through one component, photos only through one slot registry, copy only in one content file. An editor who works through those three doors cannot accidentally present something as real.
+The site presents HIMAYA as a finished resort website (decided 2026-12-12: no "proposed", "concept" or "demo" wording on the public pages). The design system still keeps content in three doors: prices exist only through one component, photos only through one slot registry, copy only in one content file. Facts still come only from the business plan.
 
 The material is pattern, not illustration. All weave is CSS gradients (no image textures), motifs stay generic (weave, capiz sheen, parol star) and no named ethnic textile is reproduced. Motion is slow and woven: things rise, arches unveil, bands slide a few pixels, a sheen crosses a photo. Nothing spins, counts, cycles or flashes.
 
@@ -141,7 +141,6 @@ The material is pattern, not illustration. All weave is CSS gradients (no image 
 - Young Serif names things; Work Sans tells you about them.
 - Arch-topped photo frames inside a woven border; hairline rules under every name-and-price pair.
 - A centred navy pendant holding the gold logo, hanging over the hero.
-- Every price says "proposed"; every page says "Proposed concept".
 
 ## Colors
 
@@ -158,7 +157,7 @@ A warm, low-chroma craft palette (rattan, cane, hardwood) set against one deep n
 - **Rattan** (#f1e6d2): the page ground under `.weave-soft`, and text on navy (**On Navy**, same value).
 - **Rattan Deep** (#e7d7bb) and **Rattan Deeper** (#e2cfac): the body behind the 1440px container, the hero gradient's foot, tinted bands, photo placeholders.
 - **Weave Line** (#a9854f), **Weave Band** (#d6bb8a), **Hairline** (#cdb58c): the woven materials themselves and the 1px rules under names and prices. Weave Band is also the text-selection colour.
-- **Hardwood Ink** (#2b1d14): body and headings. **Ink Soft** (#4a3324): secondary paragraphs. **Accent Brown** (#6b4226): nav numbers, Filipino sublabels, "proposed" sublabels and line-up notes on rattan.
+- **Hardwood Ink** (#2b1d14): body and headings. **Ink Soft** (#4a3324): secondary paragraphs. **Accent Brown** (#6b4226): nav numbers, Filipino sublabels, price sublabels on rattan.
 - **On Navy Soft** (#d3d7e8): secondary text on navy.
 
 ### Named Rules
@@ -184,7 +183,7 @@ Young Serif is soft and carved, like a signboard on hardwood; it is used for eve
 - **Body** (Work Sans 400, 16px, line-height 1.6, `text-wrap: pretty`): default; 15px in facility details and form labels.
 - **Facility Name** (Work Sans 600, 16px): the one place an h3 is sans, inside navy facility rows.
 - **Price** (Work Sans 600, 18px, or 22px at size "lg", tabular lining numerals) with its 12px sublabel.
-- **Label** (Work Sans 400, 12–13px, uppercase, 0.08em tracking): the top strip concept marker and the desk header only.
+- **Label** (Work Sans 400, 12–13px, uppercase, 0.08em tracking): the top strip and the desk header only.
 
 ### Named Rules
 **The Serif Names, Sans Tells Rule.** If it is the name of a place, room or section, it is Young Serif. If it explains, prices or instructs, it is Work Sans.
@@ -213,7 +212,7 @@ Depth is tonal and material, not shadowed. Navy plates sit on rattan; woven bord
 
 ## Shapes
 
-- **Pills** (999px): all buttons, the skip link, the "Concept visual" and "Photo to come" pills.
+- **Pills** (999px): all buttons, the skip link, the "Photo to come" pill.
 - **Arches:** the signature form. Outer woven frame `999px 999px 12px 12px` with 12px padding; inner photo `999px 999px 6px 6px`. Used for the Home hero, inner-page hero asides and the chapel teaser. The Stay rate card uses the same arch; its top padding grows with the card's width so the curve never reaches the price rows, and on short wide screens (at least 1024px wide, at most 760px tall) its top flattens (inner vertical radius 94px) instead of the card getting taller. Text inside any arch keeps at least 10px from the curve.
 - **Pendant:** navy plate with a fully rounded bottom (`0 0 140px 140px`; 80px below the nav breakpoint) and a 3px Gold Edge bottom border.
 - **Soft rectangles** (10px): photos in grids, inputs, notice boxes, desk table shells. Woven map/photo frames on Visit use 14–16px outer with 8px inner.
@@ -231,7 +230,7 @@ Rounded pills, 48px tall, 26px side padding, Work Sans 600 at 15px, 10px gap to 
 ### Navigation
 - **Pendant header** (`SiteHeader`): absolute over the hero, three-column grid. From 1200px the numbered nav splits 3 + 2 around the pendant, with Book on the right. Nav links show a tabular Accent Brown number then the label; hover or `aria-current="page"` turns the number Terracotta and draws a 1.5px Gold Edge underline from the left.
 - **Menu bar** (`MobileBar`, below 1200px): sticky navy bar at the top, 60px tall, 2px Gold Edge bottom border. A menu icon button (labelled "Open menu") on the left opens a navy panel listing all five pages (numbered, Young Serif 24px, active item in Gold); logo centred; compact terracotta Book pill on the right. Escape closes the panel and returns focus to the button. No bottom navigation.
-- **Top strip** (`TopStrip`): navy, 12–13px uppercase concept marker ("Proposed concept · Academic project") with the location on the right from `sm`.
+- **Top strip** (`TopStrip`): navy, 12–13px uppercase: "HIMAYA · glory and splendor" on the left from `sm`, the location on the right (the location alone, centred, on phones).
 - Header and menu bar carry `view-transition-name`s so they stay put during the page crossfade.
 
 ### Photo slot (signature)
@@ -241,7 +240,7 @@ Rounded pills, 48px tall, 26px side padding, Work Sans 600 at 15px, 10px gap to 
 `ArchFrame` wraps a photo slot in `.weave-frame .arch`: woven solihiya border, arch top. `animate` adds the one-time unveil on heroes.
 
 ### Price
-`<Price rate note tone align size>`: the amount (from `formatRate`) in Work Sans 600, then a 12px sublabel that always begins "proposed", then the unit and optional note, joined by " · ". Accent Brown on rattan, On Navy Soft on navy.
+`<Price rate note tone align size>`: the amount (from `formatRate`) in Work Sans 600, then a 12px sublabel with the unit and optional note, joined by " · ". Accent Brown on rattan, On Navy Soft on navy.
 
 ### Facility row
 `FacilityRow` on navy panels: Gold/45 top rule, 16px semibold sans name, 15px detail, and a `Price` beside (or `stacked` below) it.
@@ -256,7 +255,7 @@ Rounded pills, 48px tall, 26px side padding, Work Sans 600 at 15px, 10px gap to 
 48px tall, 10px radius, 1px Hairline border on `#fbf6ec`, 16px text. Hover border Weave Line; focus border plus 2px Terracotta outline; invalid border Terracotta with a 14px Terracotta message below. Notices use a 10px box with a Terracotta/50 border on `#f7e9de`. Success draws a Terracotta check ring and tick (`.check-draw`) and says plainly that this is not a real booking.
 
 ### Footer
-`SiteFooter`: WeaveBand, then a navy block with the gold logo, the one-line address and `site.footerNote` ("Concept website for academic purposes."). The desk layout repeats the footer note in its own plain footer.
+`SiteFooter`: WeaveBand, then a navy block with the gold logo, the one-line address and `site.footerNote` ("© 2026 HIMAYA Grand Resort & Casino"). The desk layout repeats the footer note in its own plain footer.
 
 ### Reservations desk (`/desk`)
 A plain staff surface sharing palette and fonts but none of the public chrome: navy header with the emblem and "Reservations desk" in Young Serif, an uppercase "Student demo · not real bookings" label, a rattan page with a 10px-radius table. It is unlinked from the public site and noindexed (metadata `robots` plus an `X-Robots-Tag: noindex, nofollow` header from `src/proxy.ts`).
@@ -272,10 +271,10 @@ Shared by every component above. Tokens (full values in `.impeccable/design.json
 ## Do's and Don'ts
 
 ### Do:
-- **Do** render every rate through `<Price>`, which always prints "proposed". Never type a peso amount into JSX.
+- **Do** render every rate through `<Price>`. Never type a peso amount into JSX.
 - **Do** put every photo through `<SitePhoto id="…">` and a slot in `src/content/images.ts`. To replace a placeholder, drop the file at `public/images/<slot path>` (JPG or WebP, extension may differ); `scripts/gen-image-manifest.mjs` regenerates `src/content/image-manifest.json` on `predev`/`prebuild`.
 - **Do** keep all copy, rates, nav and site strings in `src/content/himaya.ts`.
-- **Do** keep the navy top strip concept marker and the footer note ("Concept website for academic purposes.") on every page, the desk included.
+- **Do** keep the navy top strip and the footer note on every page, the desk included.
 - **Do** use only generic craft motifs: CSS weave (`.weave-soft`, `.weave-band`, `.weave-frame`, `.weave-cane`, `.weave-navy`), the capiz sheen and the parol star mark.
 - **Do** keep terracotta (#a8452a) for actions and gold (#e9c77b) for navy surfaces.
 - **Do** give every new motion a reduced-motion off state; the global rule already kills animations and transitions, so do not reintroduce motion with inline styles or JS timers.
@@ -288,6 +287,6 @@ Shared by every component above. Tokens (full values in `.impeccable/design.json
 - **Don't** use casino glamour: no black-and-gold, chips, cards, dice or winnings imagery; the casino never appears in a hero or call to action.
 - **Don't** add shadows beyond the pendant drop and the placeholder pill.
 - **Don't** define colours outside `src/styles/tokens.css`.
-- **Don't** show real brand logos or photos of other real resorts; real brands appear as text, labelled as a proposed line-up.
-- **Don't** add uppercase tracked kicker or eyebrow lines above headings; uppercase labels are reserved for the concept marker strip and the desk header. Every page hero uses the same `PageTitle` block: serif title, one small brown line under it (the Filipino name, or "HIMAYA: glory and splendor" on Home), then the shared 18px intro.
+- **Don't** show real brand logos or photos of other real resorts; real brands appear as text only.
+- **Don't** add uppercase tracked kicker or eyebrow lines above headings; uppercase labels are reserved for the top strip and the desk header. Every page hero uses the same `PageTitle` block: serif title, one small brown line under it (the Filipino name, or "HIMAYA: glory and splendor" on Home), then the shared 18px intro.
 - **Don't** invent reviews, contact details, hours, sizes, capacities, dates or statistics.

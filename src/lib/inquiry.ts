@@ -27,7 +27,7 @@ export const itemLabel: Record<ItemType, string> = Object.fromEntries(
 
 export function optionRateText(option: ItemOption): string | undefined {
   if (!option.rate) return undefined;
-  return `${formatRate(option.rate)}${option.rate.unit ? ` ${option.rate.unit}` : ""}, proposed`;
+  return `${formatRate(option.rate)}${option.rate.unit ? ` ${option.rate.unit}` : ""}`;
 }
 
 export type InquiryValues = {

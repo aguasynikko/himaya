@@ -93,8 +93,10 @@ A signed-in account that is listed as staff. Being signed in alone does not make
    - **05 Visit:** the site, getting there, inquiries
 2. **Casino stays low-key:** it comes last in its section. It never appears in the hero or any call-to-action, and has no chips, cards or winnings imagery. A 21+ and PAGCOR responsible-gaming note sits beside it. This reflects the plan's non-gaming positioning and the PAGCOR and Ad Standards Council screening of gambling ads.
 3. **Inquiries:** "Book a stay" and "Plan an event" open the inquiry form on Visit and Book. It's a student demo: inquiries save to Supabase (guests can only add; staff manage them on the Reservations desk) and are deleted after 30 days. No email is sent. Without Supabase settings, the form runs in demo mode and saves nothing. *(Revised from "nothing is stored" by the build brief.)*
-4. **Real brands:** names in text only, labelled "proposed tenants." No logos and no brand photography.
+4. **Real brands:** names in text only. No logos and no brand photography.
 5. **Imagery:** weave placeholders ("Photo to come: …") sized for photos or renders the group will supply. Free stock photos, captioned as illustrative, are the fallback. Never use photos of other real resorts.
 6. **Source scope:** only PDF pages 1–26 are content. Pages 27–39 (casino debate notes) and 40–50 (City of Dreams careers assignment) are out of scope.
-7. **Credits:** none. The footer stays as simple as the comp: the gold logo, the address and "Concept website for academic purposes." No student or teacher names appear anywhere on the site. *(Revised from footer credits by the build brief.)*
-8. **Visual direction:** settled by the approved comp `design-reference/a2-home.html` (Habi with navy, Young Serif and Work Sans, weave patterns, `logo-gold.png`). The "Proposed concept · Academic project" top bar stays.
+7. **Credits:** none. The footer stays as simple as the comp: the gold logo, the address and "© 2026 HIMAYA Grand Resort & Casino". No student or teacher names appear anywhere on the site. *(Revised from footer credits by the build brief.)*
+8. **Visual direction:** settled by the approved comp `design-reference/a2-home.html` (Habi with navy, Young Serif and Work Sans, weave patterns, `logo-gold.png`). The top bar stays, now showing the name meaning and location.
+
+**Decision, 2026-12-12:** the public site now looks like a finished resort website. All "proposed", "concept", "academic" and "demo" wording, the "Concept visual" photo labels, the brand line-up notes, the site-approval note and the "site today" section on Visit and Book were removed. The terms above still describe the project; they are no longer shown to visitors.

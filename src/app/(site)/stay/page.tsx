@@ -11,7 +11,7 @@ import { WellnessShowcase } from "@/components/WellnessShowcase";
 export const metadata: Metadata = {
   title: "Stay",
   description:
-    "Proposed rooms at HIMAYA Grand Resort & Casino: Heritage Deluxe Room, Family Suite and Executive VIP Villa, with pool, gym, kids' playground and spa. Concept website; rates are proposed.",
+    "Rooms at HIMAYA Grand Resort & Casino: Heritage Deluxe Room, Family Suite and Executive VIP Villa, with pool, gym, kids' playground and spa.",
 };
 
 const stayNav = nav[0];
@@ -41,7 +41,7 @@ export default function StayPage() {
             <div className="weave-frame hero-arch arch rate-arch mx-auto max-w-[520px]">
               <div className="weave-navy on-navy flex flex-col px-6 pb-6 pt-[max(56px,20%)] sm:px-9 sm:pt-[max(64px,20%)] lg:pt-14 [@media(min-width:1024px)_and_(max-height:760px)]:pb-4 [@media(min-width:1024px)_and_(max-height:760px)]:pt-10">
                 <p className="text-center font-serif text-[24px] leading-tight text-gold sm:text-[28px] [@media(min-width:1024px)_and_(max-height:760px)]:text-[24px]">Nightly rates</p>
-                <p className="mb-5 mt-1 text-center text-[13px] text-on-navy-soft [@media(min-width:1024px)_and_(max-height:760px)]:mb-2">Proposed, per night</p>
+                <p className="mb-5 mt-1 text-center text-[13px] text-on-navy-soft [@media(min-width:1024px)_and_(max-height:760px)]:mb-2">Per night</p>
                 <ul className="m-0 flex list-none flex-col p-0">
                   {rooms.map((room) => (
                     <li key={room.id} className="border-t border-gold/40 first:border-t-0">
@@ -114,7 +114,7 @@ export default function StayPage() {
                 Wellness and recreation
               </h2>
               <p className="text-[16px] leading-relaxed text-on-navy-soft">
-                Included for hotel guests where marked. Spa prices depend on the treatment. All prices are proposed.
+                Included for hotel guests where marked. Spa prices depend on the treatment.
               </p>
             </>
           }
@@ -129,7 +129,7 @@ export default function StayPage() {
               Plan your stay
             </h2>
             <p className="text-[16px] leading-relaxed text-ink-soft">
-              Choose a room and a date on the inquiry form. It is a student demo, so no booking is made.
+              Choose a room and a date on the inquiry form.
             </p>
           </div>
           <Link href={bookHref} className="btn btn-book w-fit">

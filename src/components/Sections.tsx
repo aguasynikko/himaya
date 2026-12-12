@@ -105,14 +105,7 @@ export function SectionHead({ id, title, children }: { id: string; title: string
   );
 }
 
-/** "Proposed line-up" tag for real brand names. */
-export function LineupNote({ text, tone = "rattan" }: { text: string; tone?: "rattan" | "navy" }) {
-  return (
-    <p className={`text-[13px] leading-relaxed ${tone === "navy" ? "text-on-navy-soft" : "text-accent-brown"}`}>{text}</p>
-  );
-}
-
-/** A facility line on a navy section: name, details, then its proposed price or access. */
+/** A facility line on a navy section: name, details, then its price or access. */
 export function FacilityRow({
   item,
   index = 0,

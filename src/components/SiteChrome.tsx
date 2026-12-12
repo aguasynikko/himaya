@@ -2,14 +2,15 @@ import Image from "next/image";
 import Link from "next/link";
 import { location, site } from "@/content/himaya";
 
-/** The navy strip at the very top of every page: the proposed-concept marker. */
+/** The navy strip at the very top of every page: name meaning and location. */
 export function TopStrip() {
   return (
     <div className="relative z-40 flex justify-center whitespace-nowrap bg-navy px-[var(--spacing-gutter)] py-2 text-[11px] uppercase tracking-[0.08em] text-on-navy sm:justify-between sm:py-2.5 sm:text-[13px]">
-      {/* Phones show the short marker so it stays on one line. */}
-      <span className="sm:hidden">Proposed concept</span>
-      <span className="hidden sm:inline">{site.conceptMarker}</span>
-      <span className="hidden sm:inline">{site.locationShort}</span>
+      {/* Phones show only the location so it stays on one line. */}
+      <span className="hidden sm:inline">
+        {site.shortName} · {site.meaning}
+      </span>
+      <span>{site.locationShort}</span>
     </div>
   );
 }

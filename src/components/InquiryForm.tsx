@@ -52,7 +52,7 @@ function FieldError({ id, message }: { id: string; message?: string }) {
 const inputClass =
   "block h-12 w-full min-w-0 max-w-full appearance-none rounded-[10px] border border-hairline bg-[#fbf6ec] px-3.5 text-[16px] text-ink transition-colors duration-200 placeholder:text-ink-soft/60 hover:border-weave-line focus:border-terracotta focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta aria-[invalid=true]:border-terracotta";
 
-/** The demo inquiry form. Saves to Supabase through a Server Action; nothing is kept in the browser. */
+/** The inquiry form. Saves to Supabase through a Server Action; nothing is kept in the browser. */
 export function InquiryForm({ demoMode }: { demoMode: boolean }) {
   const [state, formAction, pending] = useActionState(submitInquiry, initialState);
   const [clientErrors, setClientErrors] = useState<InquiryErrors>({});
@@ -118,11 +118,10 @@ export function InquiryForm({ demoMode }: { demoMode: boolean }) {
           <path d="M13 22.5 19.5 29 31 16" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="check-tick" />
         </svg>
         <p className="font-serif text-[24px] leading-snug">
-          {state.status === "demo" ? "Demo mode: nothing was sent or saved." : "Your demo inquiry was saved for our class presentation."}
+          {state.status === "demo" ? "Demo mode: nothing was sent or saved." : "Thank you. Your inquiry has been received."}
         </p>
-        <p className="text-[16px] leading-relaxed text-ink-soft">This is not a real booking.</p>
         <button type="button" onClick={startAgain} className="btn btn-text -ml-2 min-h-[44px]">
-          Send another demo inquiry
+          Send another inquiry
         </button>
       </div>
     );
@@ -142,7 +141,7 @@ export function InquiryForm({ demoMode }: { demoMode: boolean }) {
       <div ref={statusRef} tabIndex={-1} className="outline-none" aria-live="polite">
         {state.status === "failed" ? (
           <p className="rounded-[10px] border border-terracotta/50 bg-[#f7e9de] px-4 py-3 text-[15px] leading-relaxed text-ink">
-            We couldn&apos;t save your demo inquiry just now. Your details are still here. Please try again.
+            We couldn&apos;t send your inquiry just now. Your details are still here. Please try again.
           </p>
         ) : state.status === "too-fast" ? (
           <p className="rounded-[10px] border border-terracotta/50 bg-[#f7e9de] px-4 py-3 text-[15px] leading-relaxed text-ink">
@@ -236,8 +235,8 @@ export function InquiryForm({ demoMode }: { demoMode: boolean }) {
             className="mt-1 size-5 shrink-0 accent-terracotta"
           />
           <span>
-            I agree that the HIMAYA student team may store these details for an academic demo. They are deleted
-            automatically within 30 days.
+            I agree that HIMAYA may store these details to handle my inquiry. They are deleted automatically within
+            30 days.
           </span>
         </label>
         <FieldError id="consent-error" message={errors.consent} />
@@ -252,7 +251,7 @@ export function InquiryForm({ demoMode }: { demoMode: boolean }) {
 
       <div className="flex flex-wrap items-center gap-4">
         <button type="submit" disabled={pending} className="btn btn-book min-w-[200px] disabled:cursor-progress disabled:opacity-80">
-          {pending ? "Saving…" : "Send demo inquiry"}
+          {pending ? "Saving…" : "Send inquiry"}
         </button>
         {demoMode ? <p className="text-[14px] text-accent-brown">Demo mode: nothing will be sent or saved.</p> : null}
       </div>

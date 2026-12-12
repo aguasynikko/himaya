@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
-import { lineupNote, mall, nav, restaurants, restaurantsAccess, signatureDining } from "@/content/himaya";
+import { mall, nav, restaurants, restaurantsAccess, signatureDining } from "@/content/himaya";
 import { SitePhoto } from "@/components/SitePhoto";
 import { ArrowRight } from "@/components/Icons";
 import { WeaveBand } from "@/components/SiteChrome";
 import { CloseBand } from "@/components/CloseBand";
-import { ArchFrame, ArrowLink, FacilityRow, LineupNote, PageHero, SectionHead } from "@/components/Sections";
+import { ArchFrame, ArrowLink, FacilityRow, PageHero, SectionHead } from "@/components/Sections";
 
 export const metadata: Metadata = {
   title: "Dine & Shop",
   description:
-    "Proposed dining and shopping at HIMAYA: homegrown Filipino restaurants, a fine-dining degustation, a poolside bar and the Heritage Shopping Mall. Concept website; brands are a proposed line-up.",
+    "Dining and shopping at HIMAYA: homegrown Filipino restaurants, a fine-dining degustation, a poolside bar and the Heritage Shopping Mall.",
 };
 
 const page = nav[1];
@@ -62,7 +62,6 @@ export default function DineAndShopPage() {
             </li>
           ))}
         </ul>
-        <LineupNote text={lineupNote} />
       </section>
 
       {/* Signature in-house dining */}
@@ -73,7 +72,7 @@ export default function DineAndShopPage() {
               HIMAYA&apos;s own tables
             </h2>
             <p className="text-[16px] leading-relaxed text-on-navy-soft">
-              Three places run by the resort itself. All prices are proposed.
+              Three places run by the resort itself.
             </p>
           </div>
           <div className="lg:col-span-7 lg:col-start-6">
@@ -117,13 +116,12 @@ export default function DineAndShopPage() {
             </div>
           ))}
         </div>
-        <LineupNote text={lineupNote} />
       </section>
 
       <CloseBand
         id="dine-close"
         title="Staying over?"
-        body="Hotel guests can eat and shop without leaving the resort. Send a demo inquiry for a room."
+        body="Hotel guests can eat and shop without leaving the resort. Send an inquiry for a room."
         href="/visit-and-book#inquiry"
         action="Book a stay"
       />

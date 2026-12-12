@@ -11,7 +11,7 @@ import type { ImageSlotId } from "@/content/images";
 export const metadata: Metadata = {
   title: "Culture & Casino",
   description:
-    "The proposed HIMAYA Grand Theater, Filipino Art Gallery, monthly cultural workshops and a casino for guests 21 and over. Concept website; prices are proposed.",
+    "The HIMAYA Grand Theater, Filipino Art Gallery, monthly cultural workshops and a casino for guests 21 and over.",
 };
 
 const page = nav[2];

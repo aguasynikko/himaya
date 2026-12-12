@@ -21,7 +21,7 @@ The site is presented on a projector and on phones during a live class session. 
 ## Capabilities and Constraints
 - Multi-page public site: Home, Stay, Dine and Shop, Culture and Casino, Chapel and Events, Visit and Book.
 - Demo inquiry form that saves to Supabase. Guests can only insert; staff read and manage inquiries on /desk. If the Supabase environment variables are missing, the form runs in demo-only mode and saves nothing.
-- Every rate is labelled "proposed". Every page carries a "Proposed concept" marker. Pages are noindexed and crawling is disallowed.
+- The public pages read as a finished resort website: no "proposed", "concept" or "demo" wording (decided 2026-12-12). Pages are noindexed and crawling is disallowed.
 - Nothing may be invented: no reviews, contact details, hours (beyond the 24/7 gym and 24-hour lounge), room sizes, capacities, dates, statistics or names for unnamed venues.
 
 ## Brand Commitments
@@ -30,7 +30,7 @@ The site is presented on a projector and on phones during a live class session. 
 - Logo files: `design-reference/logo-gold.png`, `logo-navy.png` and `emblem-gold.png`. The logo is never redrawn or recolored.
 - Approved Home comp: `design-reference/a2-home.html` ("A2 · Habi with navy").
 - Voice: warm, concrete and short. No superlatives or award language.
-- Real brands appear only as text, labelled as a proposed line-up, with no logos.
+- Real brands appear only as text, with no logos.
 - The casino is low-key: 21+, subject to regulatory approval, no winnings imagery.
 
 ## Evidence on Hand
@@ -40,7 +40,7 @@ The site is presented on a projector and on phones during a live class session. 
 - There are no testimonials, awards, press, contact details or opening hours, and none may be fabricated.
 
 ## Product Principles
-1. A proposal, never a pretence: every page says what is proposed and what is uncertain.
+1. Every fact comes from the business plan; nothing is invented.
 2. Culture leads, gaming follows.
 3. Show what is there, plainly enough for a family to read quickly.
 4. The demo must work for real and be safe: guests can only add, staff can only manage.

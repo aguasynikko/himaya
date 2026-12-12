@@ -82,7 +82,7 @@ export default function Home() {
             Three ways to stay
           </h2>
           <p className="max-w-[420px] text-[16px] leading-relaxed text-ink-soft">
-            {site.craft} in every room. Rates shown are proposed, per night.
+            {site.craft} in every room. Rates are per night.
           </p>
         </div>
         <ul className="m-0 grid list-none grid-cols-1 gap-x-6 gap-y-10 p-0 md:grid-cols-3">
@@ -108,7 +108,7 @@ export default function Home() {
               One coast, many reasons to stay
             </h2>
             <p className="text-[16px] leading-relaxed text-on-navy-soft">
-              Free for hotel guests where marked. Food and drinks are charged separately. All prices are proposed.
+              Free for hotel guests where marked. Food and drinks are charged separately.
             </p>
           </div>
           <div className="grid grid-cols-1 gap-x-10 sm:grid-cols-2 lg:col-span-7 lg:col-start-6">
@@ -158,7 +158,6 @@ export default function Home() {
               Find us in Subic Bay
             </h2>
             <p className="text-[16px] leading-relaxed text-ink-soft">{location.addressOneLine}.</p>
-            <p className="text-[14px] leading-relaxed text-accent-brown">{location.proposalNote}</p>
           </div>
           <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
             <Link href={bookHref} className="btn btn-book">

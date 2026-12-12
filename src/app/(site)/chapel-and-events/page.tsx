@@ -11,7 +11,7 @@ import { ArchFrame, ArrowLink, PageHero } from "@/components/Sections";
 export const metadata: Metadata = {
   title: "Chapel & Events",
   description:
-    "The proposed HIMAYA Chapel for Masses, weddings and baptisms, and the Grand Ballroom and function rooms for events. Concept website; prices are proposed.",
+    "The HIMAYA Chapel for Masses, weddings and baptisms, and the Grand Ballroom and function rooms for events.",
 };
 
 const page = nav[3];
@@ -102,8 +102,7 @@ export default function ChapelAndEventsPage() {
               Grand Ballroom and function rooms
             </h2>
             <p className="max-w-[440px] text-[16px] leading-relaxed text-on-navy-soft">
-              Flexible, tech-ready halls and rooms for meetings, conferences and celebrations. Prices are proposed, per
-              event.
+              Flexible, tech-ready halls and rooms for meetings, conferences and celebrations. Prices are per event.
             </p>
           </div>
           <div data-reveal>
@@ -124,7 +123,7 @@ export default function ChapelAndEventsPage() {
       <CloseBand
         id="events-close"
         title="Plan an event"
-        body="Choose the ballroom, a function room or a chapel ceremony on the inquiry form. It is a student demo, so no booking is made."
+        body="Choose the ballroom, a function room or a chapel ceremony on the inquiry form."
         href="/visit-and-book?for=event#inquiry"
         action="Plan an event"
       />

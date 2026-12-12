@@ -40,11 +40,6 @@ export function SitePhoto({ id, frameClassName, zoomable = true, sizes = "100vw"
             priority={priority}
             className="object-cover"
           />
-          {slot.aiConcept ? (
-            <span className="absolute bottom-3 left-3 z-[3] rounded-full bg-rattan/90 px-2.5 py-1 text-[12px] font-medium text-ink-soft">
-              Concept visual
-            </span>
-          ) : null}
         </>
       ) : (
         <div

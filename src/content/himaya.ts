@@ -1,10 +1,10 @@
 /**
  * HIMAYA content. The single source for every fact and price on the site.
  * Source: business plan "[3TRL1] IR Group 4.pdf", pages 1–26, plus the build brief.
- * Every rate here is a PROPOSED rate. Do not add facts that are not in the plan.
+ * Rates come from the business plan. Do not add facts that are not in the plan.
  */
 
-/** A proposed price. `max` makes it a range; `unit` says what it is per. */
+/** A price. `max` makes it a range; `unit` says what it is per. */
 export type Rate = {
   min: number;
   max?: number;
@@ -28,11 +28,10 @@ export const site = {
   shortName: "HIMAYA",
   meaning: "glory and splendor",
   tagline: "Where Filipino Heritage Meets Grand Luxury",
-  conceptMarker: "Proposed concept · Academic project",
   locationShort: "Subic Bay Freeport Zone, Zambales",
-  footerNote: "Concept website for academic purposes.",
+  footerNote: "© 2026 HIMAYA Grand Resort & Casino",
   summary:
-    "A proposed coastal resort where families, corporate delegates, wedding guests and leisure gamers share Filipino artistry, cuisine and hospitality in one place.",
+    "A coastal resort where families, corporate delegates, wedding guests and leisure gamers share Filipino artistry, cuisine and hospitality in one place.",
   craft: "Solihiya weaves, capiz accents and local hardwood",
 } as const;
 
@@ -93,7 +92,7 @@ export const rooms: Room[] = [
   },
 ];
 
-/** A facility line: a name, what it is, and its proposed price or access. */
+/** A facility line: a name, what it is, and its price or access. */
 export type Facility = {
   name: string;
   detail?: string;
@@ -202,9 +201,6 @@ export const mall = {
   ] satisfies TenantGroup[],
 };
 
-export const lineupNote =
-  "Proposed line-up. Brand names are shown for the concept only; no agreement with any brand is implied.";
-
 /* ---------- Culture & Casino ---------- */
 
 export const theater: Facility = {
@@ -292,8 +288,6 @@ export const location = {
     "Former Tourism Complex, Appari Road, Cubi-Triboa District, Subic Bay Freeport Zone, Zambales",
   lat: 14.790054,
   lng: 120.296895,
-  proposalNote:
-    "The site is proposed. It is subject to lease, zoning and regulatory approvals.",
   listing: {
     landArea: "53,000 square meters",
     floorArea: "6,004 square meters",
