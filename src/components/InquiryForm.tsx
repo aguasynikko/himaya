@@ -50,7 +50,7 @@ function FieldError({ id, message }: { id: string; message?: string }) {
 }
 
 const inputClass =
-  "block min-h-[48px] w-full rounded-[10px] border border-hairline bg-[#fbf6ec] px-3.5 text-[16px] text-ink transition-colors duration-200 placeholder:text-ink-soft/60 hover:border-weave-line focus:border-terracotta focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta aria-[invalid=true]:border-terracotta";
+  "block h-12 w-full min-w-0 max-w-full appearance-none rounded-[10px] border border-hairline bg-[#fbf6ec] px-3.5 text-[16px] text-ink transition-colors duration-200 placeholder:text-ink-soft/60 hover:border-weave-line focus:border-terracotta focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta aria-[invalid=true]:border-terracotta";
 
 /** The demo inquiry form. Saves to Supabase through a Server Action; nothing is kept in the browser. */
 export function InquiryForm({ demoMode }: { demoMode: boolean }) {
@@ -153,7 +153,7 @@ export function InquiryForm({ demoMode }: { demoMode: boolean }) {
         ) : null}
       </div>
 
-      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 [&>div]:min-w-0">
         <div>
           <label htmlFor="name" className="mb-1.5 block text-[15px] font-medium">
             Name
@@ -189,6 +189,7 @@ export function InquiryForm({ demoMode }: { demoMode: boolean }) {
           Room or event
         </label>
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-4">
+          <div className="relative w-full min-w-0 sm:max-w-[340px]">
           <select
             id="itemType"
             name="itemType"
@@ -196,7 +197,7 @@ export function InquiryForm({ demoMode }: { demoMode: boolean }) {
             onChange={(e) => setItemType(e.target.value)}
             aria-invalid={Boolean(errors.itemType)}
             aria-describedby={[describe("itemType"), selectedRate ? "itemType-rate" : undefined].filter(Boolean).join(" ") || undefined}
-            className={`${inputClass} sm:max-w-[340px]`}
+            className={`${inputClass} pr-10`}
           >
             <option value="">Choose one</option>
             {(["Rooms", "Events"] as const).map((group) => (
@@ -211,6 +212,10 @@ export function InquiryForm({ demoMode }: { demoMode: boolean }) {
               </optgroup>
             ))}
           </select>
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-ink-soft" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M4 6l4 4 4-4" />
+            </svg>
+          </div>
           {selectedRate ? (
             <p id="itemType-rate" className="tabular text-[15px] font-semibold text-ink">
               {selectedRate}
